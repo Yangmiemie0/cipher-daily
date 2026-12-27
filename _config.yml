@@ -1,0 +1,8 @@
+title: "密码学与 AI 日报"
+lang: zh-CN
+timezone: Asia/Shanghai
+encoding: utf-8
+baseurl: /cipher-daily
+url: https://yangmiemie0.github.io
+exclude:
+  - README.md
