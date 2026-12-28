@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-28",
+  "label": "2026 年 12 月 28 日　星期一",
+  "tags": "OAuth · AI 代理授权 · Fourfold · 后量子 MLS · Kimi K3.2 Flash",
+  "intro": "检索截止北京时间 2026 年 12 月 28 日 08:07。过去 24 小时，IETF 文档库收录了两份与代理授权和签名凭证有关的个人草案。另补读后量子群聊的入群成本与国产模型的第三方评测。",
+  "lead": {
+    "category": "认证与授权　/　个人草案与原型",
+    "when": "12 月 27 日发布第 05 版 · 文稿署期 12 月 21 日",
+    "title": "撤回 AI 代理的权限后，一张签名回执能证明什么？",
+    "paragraphs": [
+      "假设你在 10:00 发出撤销请求，代理在 10:01 又完成了一笔交易。要弄清交易发生时的权限状态，至少要知道两个时间：授权服务器何时收到请求，授权何时失效。",
+      "依照 RFC 7009，服务器成功撤销令牌和收到无效令牌时都可以返回 HTTP 200。这份草案提出，服务器另签一张回执，让请求方日后能向第三方证明服务器在某时收到了针对特定对象的撤销请求。仅凭回执，仍无法判定 10:01 那笔交易是否获得授权。",
+      "第 05 版保留原有 11 项要求，新增独立原型的互操作记录。原先的验证器只识别以令牌为对象的回执。加入对直接指明授权记录的回执的支持后，原型端无需改动，重新生成的回执就能通过验证。"
+    ],
+    "sources": [
+      {
+        "label": "OAuth 撤销回执草案第 05 版",
+        "url": "https://datatracker.ietf.org/doc/draft-garg-oauth-revocation-acknowledgement/05/"
+      },
+      {
+        "label": "IETF 版本记录",
+        "url": "https://datatracker.ietf.org/doc/draft-garg-oauth-revocation-acknowledgement/history/"
+      },
+      {
+        "label": "RFC 7009 第 2.2 节",
+        "url": "https://www.rfc-editor.org/rfc/rfc7009.html#section-2.2"
+      }
+    ]
+  },
+  "notes": [
+    "原型先签收，再检查主体提交的证明。证明有效和无效时，回执结构与响应长度相同。",
+    "客户端认证失败时，原型返回错误，不出具回执。客户端认证与主体证明检查是两个步骤。",
+    "测试分支用模拟逻辑代替实际的证明校验和撤销操作，也没有测量响应时间。等长响应无法说明耗时相同。"
+  ],
+  "stories": [
+    {
+      "category": "AI 代理与透明日志　/　实验性个人草案",
+      "when": "12 月 27 日首发",
+      "title": "Fourfold 把当场放行和事后核验分开",
+      "paragraphs": [
+        "如果代理可以在多家商户消费，单家商户只看自己的订单，很难判断代理是否超出总预算。Fourfold 提议让见证方汇总跨商户用量，逐笔核对授权范围和商户条款。",
+        "草案第 6 节给出两种凭证。即时签发的票据供商户决定是否放行，商户要核对具体操作、确认票据未被用过且签发未满 120 秒。随后，日志收录回执让争议各方核对记录所在的检查点，草案要求至少两方独立联签。",
+        "草案给出的回执期限是 10 分钟，尚无据此推算生产环境延迟的依据。若商户既不要求票据，也不上报未登记的操作，见证方就看不到这笔交易。"
+      ],
+      "sources": [
+        {
+          "label": "Fourfold 第 00 版，第 6 至 7 节",
+          "url": "https://datatracker.ietf.org/doc/html/draft-ganuthula-fourfold-00"
+        }
+      ]
+    },
+    {
+      "category": "大模型　/　厂商发布与第三方评测补读",
+      "when": "12 月 25 日官方发布 · 第三方页面标注 12 月 21 日",
+      "title": "Kimi 两款模型同得 43 分，每题输出量相差 3.4 倍",
+      "paragraphs": [
+        "月之暗面发布 Kimi K3.2 Flash，支持 100 万词元上下文和图像、视频输入。团队特别提示，Max 档可能花过多篇幅推理。",
+        "Artificial Analysis 的综合指数中，K3.2 Flash 与 K3.1 Pro 均得 43 分。拆开看，Flash 在 FrontierCode-AA 2.0 上从 Pro 的 25% 提高到 30%，但综合指数每题平均输出约 27.7 万词元，为 Pro 的 3.4 倍。",
+        "第三方页面日期早于官方发布日，无法据此确认评测版本与上线版本完全一致。若用模型核对协议草案，可固定两版原文和输出上限，记录改动找全了多少、条款号引错几处以及每题费用。综合分数无法回答这些问题。"
+      ],
+      "sources": [
+        {
+          "label": "Kimi 中文发布说明",
+          "url": "https://www.kimi.com/news/kimi-k3-2-flash"
+        },
+        {
+          "label": "Artificial Analysis 分项评测",
+          "url": "https://artificialanalysis.ai/zh/articles/kimi-k3-2-flash"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "category": "群组密钥交换　/　IETF 工作组草案补读",
+      "when": "12 月 23 日发布第 09 版",
+      "title": "千人群聊换用后量子套件，新成员要多下载多少数据？",
+      "paragraphs": [
+        "MLS 后量子套件草案第 09 版新增专节估算群组密钥树的大小。按完整加载整棵树的入群流程，每个客户端的叶节点都要携带封装公钥、签名公钥和签名。",
+        "相较于基础规范要求实现的套件，采用 ML-KEM-768 与 X25519 混合封装、保留 Ed25519 的 0x0010，每个客户端多出 1,184 字节。1,000 个客户端仅叶节点就增加 1,184,000 字节。改用 ML-KEM-768 和 ML-DSA-65 的 0x0021，草案估算整棵树增量超过 6 MB。",
+        "这些是结构大小估算，不能当作每条聊天消息的额外流量。两组方案同时改变了封装和签名配置，也不能把增量差全部算到签名上。"
+      ],
+      "sources": [
+        {
+          "label": "第 09 版第 1.2 节及表 2",
+          "url": "https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-09#section-1.2"
+        },
+        {
+          "label": "对照第 08 版",
+          "url": "https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-08"
+        }
+      ]
+    }
+  ],
+  "reading": {
+    "title": "A Signed Acknowledgement for OAuth Revocation Requests: Requirements",
+    "guide": "先读第 3 节，写出服务器愿意签名确认的事实。再读第 4 节，找出后续失效声明怎样与回执关联。最后对照第 9 节中先签名、后检查证明的段落和第 10 节关于签发失败的讨论。",
+    "question": "假设 10:00 的回执验签成功，10:02 才拿到一份失效声明。要判断 10:01 的操作是否仍在授权期内，还要从两份凭证中核对哪些标识和时间？",
+    "sources": [
+      {
+        "label": "OAuth 撤销回执草案第 05 版",
+        "url": "https://datatracker.ietf.org/doc/draft-garg-oauth-revocation-acknowledgement/05/"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "label": "趋势",
+      "text": "OAuth 回执记录请求到达，Fourfold 票据支持即时放行，日志回执证明记录已被收录。三者都可以验签，但各自能回答的审计问题不同。"
+    },
+    {
+      "label": "选题启示",
+      "text": "把这一思路用于群组协议。成员被移除时，分别记录移除提案发出、群组提交生效、各设备切换密钥的时刻。用同一组离线重连实验，比较协议定义与客户端实际显示的移除时间。"
+    },
+    {
+      "label": "下一步证据",
+      "text": "关注 OAuth 原型接入真实撤销服务后的时序测量、Fourfold 在见证方离线时的互操作记录，以及 MLS 不同群规模下的入群流量和耗时分布。"
+    }
+  ]
+}
