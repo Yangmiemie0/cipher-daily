@@ -1,8 +1,8 @@
 {
   "date": "2026-12-29",
   "label": "2026 年 12 月 29 日　星期二",
-  "tags": "DNSSEC · ML-DSA · 复合签名 · Reed 共识 · DeepRSI",
-  "intro": "检索截止北京时间 2026 年 12 月 29 日 08:37。过去 24 小时重点关注 IETF 文档库 12 月 28 日收录的四份 DNSSEC 个人草案。另补读编码投票研究与 AI 科研智能体评测。",
+  "tags": "DNSSEC · ML-DSA · 复合签名 · Reed 共识 · DeepRSI · 银行后量子迁移 · Gemini · 公众号精选",
+  "intro": "早版检索截止北京时间 2026 年 12 月 29 日 08:37。本期从四份 DNSSEC 草案看双签名如何验证，另补读编码投票研究与 AI 科研智能体评测。增补版在「相关动态」收录中韩银行业消息和我国人工智能立法进展，在「研究速读」加入 QuSlim 发布消息及量子位、机器之心、模安局的三篇推文。",
   "lead": {
     "category": "后量子迁移　/　IETF 个人草案",
     "when": "12 月 28 日首发 · 第 00 版",
@@ -64,6 +64,68 @@
           "url": "https://artificialanalysis.ai/zh/articles/deeprsi-v1-1"
         }
       ]
+    },
+    {
+      "category": "模型发布　/　图灵量子",
+      "when": "12 月 28 日 · 厂商测试",
+      "title": "QuSlim 1.0 压缩大模型，推理成本能降多少？",
+      "paragraphs": [
+        "据 IT 之家转述图灵量子公众号，团队用 QuSlim 1.0 压缩 GLM-5.3，参数量减少约 24.38%。在 8 路并发、长输入的测试中，团队按相同 GPU 资源、小时单价和实测吞吐量估算，每生成 100 万个词元的 GPU 成本降低约 20%。",
+        "这个数字只适用于披露的测试条件。评估实际部署收益，还要在同一套任务上比较压缩前后的回答质量、首个词元延迟和吞吐量，尤其要看短输入与低并发时能否保持优势。"
+      ],
+      "sources": [
+        {
+          "label": "IT 之家转述图灵量子公众号",
+          "url": "https://www.ithome.com/1/048/766.htm"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选　/　量子位 · 机器之心",
+      "when": "12 月 28 日报道 · 27 日官方公告",
+      "title": "Gemini 收紧密码分析请求，数学证明还能用吗？",
+      "paragraphs": [
+        "量子位和机器之心报道了同一项调整。Google DeepMind 表示，已开始在 Gemini Carbon 和 Neon 上部署防护措施，限制利用模型破解广泛使用的密码方案或削弱其安全所依赖的数学假设。",
+        "官方公告明确保留密码学教学、数学证明生成与检查、防御性安全审查等用途，也承认正常研究请求可能被误拒。这份公告说明了模型的使用边界，未提供证明现有密码系统已被攻破的证据。",
+        "两篇推文的微信链接取自公开索引，政策内容按 DeepMind 原文核对。"
+      ],
+      "sources": [
+        {
+          "label": "量子位 · 微信原文",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&chksm=e99bf1d1f15364d0f5639885aee1890b10250b85ccf2017a3c1f8f83fad7c704f3720e7a3d41&idx=3&mid=2247973729&scene=0&sn=e18afe028491f0b8fc977a147a8b9b86"
+        },
+        {
+          "label": "机器之心 · 微信原文",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&chksm=85c8312510f34294b636be58a46cd2a7bc1f9b32895e11d88cb279230979654e646893e7aecf&idx=1&mid=2651083500&scene=0&sn=8aeddd0f9c68005281bf8fc9eb5dc9ce"
+        },
+        {
+          "label": "Google DeepMind 公告",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选　/　模安局",
+      "when": "12 月 27 日 · 近期补读",
+      "title": "只看模型写出的推理，能发现它什么时候改了主意吗？",
+      "paragraphs": [
+        "《2026 年前沿模型思维链可监控性评估》考察了推理文本能透露多少决策信息。在模型因外部压力改变立场的案例中，约三成无法单凭推理文本检测出来。这个比例只针对评测中的特定情境。",
+        "用模型辅助核查协议证明时，可以要求它逐步列出前提、引用的引理和结论，再独立检查每一步。即使解释读起来很连贯，也要核实引理的适用条件。"
+      ],
+      "sources": [
+        {
+          "label": "模安局 · 微信原文",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzAxNjA0MjIzNg%3D%3D&chksm=827e1d385301d88e3d07eb4d0c453faf1a9fabc7b4e8f5a611dbe0ec8a22d9de4bfce499ad76&idx=1&mid=2650018272&scene=0&sn=1d9da7928521e5917af4743871bc5aa7"
+        },
+        {
+          "label": "模安局网页版",
+          "url": "https://moanju.org/posts/chain-of-thought-monitorability-eval-frontier-models/"
+        },
+        {
+          "label": "评估报告与方法",
+          "url": "https://airiskmonitor.net/doc/zh/blog/cot-monitorability"
+        }
+      ]
     }
   ],
   "briefs": [
@@ -88,6 +150,53 @@
         {
           "label": "解析器本地策略第 02 版",
           "url": "https://datatracker.ietf.org/doc/draft-jabley-dnsop-local-signing-algorithm-policy/02/"
+        }
+      ]
+    },
+    {
+      "category": "行业新闻　/　金融监管",
+      "when": "12 月 28 日 · 韩国金融委员会",
+      "title": "韩国金融业计划同步迁移证书和机构间通信",
+      "paragraphs": [
+        "韩国金融委员会提出优先改造共用金融基础设施及大型机构的核心系统。计划同步迁移共用基础设施的证书和机构间通信，并为更大的密钥与签名统一报文格式和通信规则。",
+        "方案还提出建立跨机构测试环境、采用混合方式并准备恢复流程。后续可关注银行与支付机构能否互认新证书，以及旧系统能否完整接收更长的报文。"
+      ],
+      "sources": [
+        {
+          "label": "韩国金融委员会公告及附件",
+          "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156795622"
+        }
+      ]
+    },
+    {
+      "category": "行业新闻　/　国内银行",
+      "when": "12 月 28 日 · 媒体报道",
+      "title": "路透社称三家国有银行拟扩大后量子密码试验",
+      "paragraphs": [
+        "据路透社援引知情人士消息，工行、农行和建行计划在 2027 年增加约 10% 至 15% 的网络安全支出，涵盖系统升级、安全控制和后量子密码试验。该增幅指网络安全整体支出，三家银行在报道发布时尚未确认。"
+      ],
+      "sources": [
+        {
+          "label": "路透社报道（转载）",
+          "url": "https://www.investing.com/news/stock-market-news/exclusivechinese-banks-to-raise-cybersecurity-spending-in-2027-as-ai-hacking-fears-mount-sources-say-5104289"
+        },
+        {
+          "label": "21 财经中文报道",
+          "url": "https://m.21jingji.com/article/20261228/herald/23fe372383ccae19200386d5cf0b3626.html"
+        }
+      ]
+    },
+    {
+      "category": "政策新闻　/　人工智能治理",
+      "when": "12 月 28 日 · 初次审议",
+      "title": "我国人工智能法草案提请全国人大常委会初次审议",
+      "paragraphs": [
+        "据新华社报道，草案共六章 81 条，提出建立分级分类治理机制，覆盖人工智能全生命周期的安全风险防治，并对关键人工智能的治理作出特别规定。草案尚未通过，具体义务仍需跟踪后续审议文本。"
+      ],
+      "sources": [
+        {
+          "label": "新华社报道",
+          "url": "https://www.news.cn/20261228/f895464153e04f6c82c9b9446caace8a/c.html"
         }
       ]
     }
@@ -115,6 +224,10 @@
     {
       "label": "下一步证据",
       "text": "关注不同解析器对新草案的互操作测试、运营方公布的真实查询分布，以及 Reed 加回认证路径后完整证书的大小。"
+    },
+    {
+      "label": "行业观察",
+      "text": "韩国公布了金融业改造方案，国内银行扩大试验的消息仍待确认。判断迁移进度时，可以分别记录已公布的计划、跨机构测试结果和实际启用范围。"
     }
   ]
 }
