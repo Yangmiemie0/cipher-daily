@@ -1,8 +1,8 @@
 {
   "date": "2026-12-31",
   "label": "2026 年 12 月 31 日　星期四",
-  "tags": "后量子迁移 · 混合密钥交换 · IKEv2 · RSI-Index · 语音模型",
-  "intro": "检索截止北京时间 2026 年 12 月 31 日 08:50，回看过去 24 小时。美国发布后量子迁移补充指引，NIST 时间表为混合密钥交换单列了适用条件。机器之心介绍的 RSI-Index 揭示了总分接近的模型在单项任务上的差距。另看量子位报道的语音榜首，领先 5 分意味着什么？",
+  "tags": "后量子迁移 · 密钥交换 · AI 与密码工程 · 智能体授权 · 可验证计算 · 大模型",
+  "intro": "北京时间 12 月 31 日 08:50 早版收录 5 条，本次回查 12 月 30 日全天，增补 9 条新闻与解读、4 份草案和 4 篇预印本，共 22 条。重点看美国与英国的后量子迁移安排、启明星辰的 ZUC-256 实测和天融信官微披露的 VPN 原型验证。研究速读对照两种可验证全同态加密方案，相关动态追踪 AI 训练与推理回执。",
   "lead": {
     "category": "新闻与行业　/　美国政府联合声明与 NIST 指引",
     "when": "美国当地 12 月 30 日发布 · 财联社北京时间 12 月 31 日 06:53 报道",
@@ -37,6 +37,99 @@
     "若系统仍允许回退，单独统计回退后仅使用传统密钥交换的连接比例。"
   ],
   "stories": [
+    {
+      "category": "AI 与密码工程　/　启明星辰",
+      "when": "12 月 30 日 23:32 · 企业技术文章转载",
+      "title": "AI 辅助优化 ZUC-256，短报文吞吐量如何测得？",
+      "paragraphs": [
+        "启明星辰披露，在海光 C86-4G 上，团队测试的 AVX2 版本跑得比深度调优的标量版本慢。团队随后借助 AI 调整状态更新、多报文并行和短报文初始化的处理方式。",
+        "在双路服务器上使用 96 核，64 字节报文的加密、解密吞吐量均超过 100 Gbps。测试计入每包初始化成本，每组运行三次取中位数。这个数字反映整套实现的多核性能。若想单独衡量 AI 带来的提升，还需要同平台、同预算的人工优化对照。"
+      ],
+      "sources": [
+        {
+          "label": "启明星辰集团 · 新浪财经转载",
+          "url": "https://finance.sina.com.cn/roll/2026-12-30/doc-inkfxvxu9178476.shtml"
+        }
+      ]
+    },
+    {
+      "category": "密码学与智能体　/　匿名授权",
+      "when": "12 月 29 日提交 · 30 日列入 arXiv 日报",
+      "title": "AnonDel 让智能体分派任务时也能分配预算",
+      "paragraphs": [
+        "假设一个采购智能体将订单拆给两个子智能体。服务方需要确认两个分支的开支合计不超过原预算，同时保护余额和权限细节。AnonDel 用绑定持有者的盲签名凭据表示授权，通过证明把子授权与上级授权关联起来。",
+        "作者分别评估了多级委托和属性关联的开销。读实验时要留意两组测试采用的曲线和对照方案各不相同。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv · Anonymous Authorization and Multilevel Delegation for Autonomous Agents",
+          "url": "https://arxiv.org/abs/2612.46407"
+        }
+      ]
+    },
+    {
+      "category": "隐私计算　/　可验证全同态加密",
+      "when": "12 月 29 日提交 · 30 日列入 arXiv 日报",
+      "title": "Auditorus 如何核验一批密文计算？",
+      "paragraphs": [
+        "服务器在密文上执行计算后，客户端还需确认它按约定完成了计算。Auditorus 为 TFHE 的函数自举生成证明，让客户端可以单独验证。",
+        "作者在笔记本 CPU 的单个线程上测试了 128 次前后依赖的自举。生成整批证明用时 32.6 秒，证明大小为 137 KiB，验证用时 34 毫秒。标题中的亚秒级指平均每次自举的证明成本。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv · Auditorus",
+          "url": "https://arxiv.org/abs/2612.46710"
+        }
+      ]
+    },
+    {
+      "category": "隐私计算　/　可验证全同态加密",
+      "when": "12 月 29 日提交 · 30 日列入 arXiv 日报",
+      "title": "Verifast 把布尔电路的计算与核验放在一起设计",
+      "paragraphs": [
+        "Verifast 将支持低成本异或运算的全同态加密与专门设计的混淆电路结合，用于核验外包布尔电路的执行结果。作者为其中的混淆电路引入了新的 EOTP 假设。",
+        "与 Auditorus 对读时，可先分清两篇论文支持的运算，再比较服务器计算、客户端验证和通信开销。两篇论文的计时单位不同。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv · Verifast",
+          "url": "https://arxiv.org/abs/2612.46258"
+        }
+      ]
+    },
+    {
+      "category": "AI 安全　/　智能体记忆",
+      "when": "12 月 29 日提交 · 30 日列入 arXiv 日报",
+      "title": "MnemBound 发现，出处都真实的片段也能拼出虚假事件",
+      "paragraphs": [
+        "多租户智能体可能把甲公司的操作与乙公司的结果拼成同一件事。研究人员在两款开放权重模型上评测了 14,400 次回答，其中严格隔离检索的对照组有 0/2,400 次跨界错误，混合检索组有 2,378/2,400 次。",
+        "这个比例衡量多个租户的材料已经进入同一上下文后的表现。线上系统多常发生这种混合检索，还需要部署数据才能回答。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv · MnemBound",
+          "url": "https://arxiv.org/abs/2612.46914"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选　/　AI 科技大本营",
+      "when": "12 月 30 日 19:24 转载 · 12 月 17 日研究补读",
+      "title": "逐条检查微调数据，为什么仍会漏掉行为偏移？",
+      "paragraphs": [
+        "AI 科技大本营介绍了 Truthful AI 的一项实验。即使回答内容保持不变，训练样本中措辞与回答倾向之间的关联也可能改变模型行为。评估微调数据时，可以同时检查不同样本组的分布，并用语义相近、表达不同的提示比较训练前后的输出。"
+      ],
+      "sources": [
+        {
+          "label": "AI 科技大本营 · 36氪转载",
+          "url": "https://eu.36kr.com/zh/p/4134601325815561"
+        },
+        {
+          "label": "Truthful AI · 研究原文",
+          "url": "https://truthful.ai/papers/poisonless-poisoning/"
+        }
+      ]
+    },
     {
       "category": "公众号精选　/　机器之心 · 预印本解读",
       "when": "12 月 30 日推文 · 12 月 15 日论文补读",
@@ -83,9 +176,87 @@
           "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice/"
         }
       ]
+    },
+    {
+      "category": "大模型　/　开放权重",
+      "when": "12 月 30 日 · 模型开放下载",
+      "title": "面壁智能开放 MiniCPM-o 5.5 模型权重",
+      "paragraphs": [
+        "面壁智能在 12 月 23 日介绍该模型，30 日宣布开放下载。模型支持实时音视频交互，采用混合专家架构，总参数约 350 亿，推理时激活约 30 亿。实际部署还要考虑全部权重的存储和流式处理的延迟。"
+      ],
+      "sources": [
+        {
+          "label": "OpenBMB · 模型说明与权重",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/main/README.md"
+        },
+        {
+          "label": "IT之家 · 开放下载报道",
+          "url": "https://m.ithome.com/html/1049823.htm"
+        }
+      ]
+    },
+    {
+      "category": "大模型　/　图像生成与编辑",
+      "when": "12 月 30 日 · 产品发布",
+      "title": "阿里发布 Qwen-Image-3.5，支持连续多轮编辑",
+      "paragraphs": [
+        "阿里云公布了 Qwen-Image-3.5 的文生图和图生图用法。厂商强调连续修改时可以保留未指定区域。复测时可固定一张底图，逐轮记录指定区域的修改效果和其余区域的变化。"
+      ],
+      "sources": [
+        {
+          "label": "阿里云 · 模型文档",
+          "url": "https://help.aliyun.com/zh/model-studio/qwen-image-3-5"
+        },
+        {
+          "label": "IT之家 · 千问公告报道",
+          "url": "https://www.ithome.com/1/049/815.htm"
+        }
+      ]
+    },
+    {
+      "category": "大模型　/　视频生成",
+      "when": "12 月 30 日 · 产品发布",
+      "title": "MAGI-2.5 将单次参考素材上限提高到 70 个",
+      "paragraphs": [
+        "Sand.ai 发布 MAGI-2.5。与前一期介绍的 MAGI-2 相比，新版本的单次参考素材上限从 20 个增至 70 个。这个变化扩大了可输入的素材范围，多主体在长镜头中的一致性仍需单独评测。"
+      ],
+      "sources": [
+        {
+          "label": "IT之家 · MAGI-2.5 发布报道",
+          "url": "https://www.ithome.com/1/049/695.htm"
+        }
+      ]
     }
   ],
   "briefs": [
+    {
+      "category": "新闻与行业　/　英国 NCSC",
+      "when": "英国当地 12 月 30 日 · 官方声明",
+      "title": "英国重申后量子迁移最高优先级任务的完成期限",
+      "paragraphs": [
+        "英国国家网络安全中心回应美国的补充指引，维持既定迁移安排。持有高价值数据、运行关键系统或技术依赖复杂的机构，应优先推进迁移，在 2031 年 1 月 1 日前完成最高优先级任务。"
+      ],
+      "sources": [
+        {
+          "label": "英国 NCSC · 声明原文（PDF）",
+          "url": "https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-algorithms-requiring-post-quantum-cryptography-migration.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选　/　天融信官微",
+      "when": "12 月 30 日 08:32 转载 · 企业披露",
+      "title": "天融信披露 VPN 和服务器密码机的抗量子原型验证进展",
+      "paragraphs": [
+        "天融信介绍了结合量子密钥分发与后量子密码的密评方案，提出在 VPN 和安全认证网关中增加混合密钥协商。企业表示已在 VPN、服务器密码机等产品中完成部分算法的原型验证。电信和金融客户的实际部署规模、互通结果仍待披露。"
+      ],
+      "sources": [
+        {
+          "label": "天融信官微 · 同花顺转载",
+          "url": "https://news.10jqka.com.cn/20261230/c683405427.shtml"
+        }
+      ]
+    },
     {
       "category": "密钥交换与认证　/　IETF 个人草案",
       "when": "12 月 30 日 · 第 00 版，原页仅列日期",
@@ -99,6 +270,94 @@
         {
           "label": "IKEv2-PQR 原文 · 第 1.1、7 节",
           "url": "https://datatracker.ietf.org/doc/html/draft-isaakian-ipsecme-ikev2-pqr-00"
+        }
+      ]
+    },
+    {
+      "category": "后量子签名　/　IETF 个人草案",
+      "when": "12 月 30 日 · 第 02 版",
+      "title": "COSE 的两组 SLH-DSA 参数增加了跨实现复核记录",
+      "paragraphs": [
+        "草案为 COSE 消息提出 SHA2-256s 和 SHAKE-256s 两组签名参数。本版补充了两套实现重新计算测试向量的记录，并澄清确定性签名复现要求同一密钥和完全一致的待签名字节。即使消息正文一样，受保护头部不同也可能改变待签名内容。算法和测试向量沿用上一版。"
+      ],
+      "sources": [
+        {
+          "label": "IETF · COSE 与 SLH-DSA 版本变更记录",
+          "url": "https://datatracker.ietf.org/doc/draft-dogru-cose-slh-dsa-256s/02/"
+        }
+      ]
+    },
+    {
+      "category": "AI 与密码学　/　IETF 个人草案",
+      "when": "12 月 30 日 · 第 00 版",
+      "title": "训练回执怎样关联数据集、初始模型和最终权重？",
+      "paragraphs": [
+        "新草案提出给全参数训练、LoRA 微调、量化感知训练和部署交接生成可离线核验的回执。回执记录数据集摘要、初始模型、超参数、训练步骤和最终权重的承诺值。核验时要分清哪些记录由提供方签署，哪些计算经过外部复验。"
+      ],
+      "sources": [
+        {
+          "label": "IETF · AI 训练回执草案",
+          "url": "https://datatracker.ietf.org/doc/draft-wick-ai-training-receipt/00/"
+        }
+      ]
+    },
+    {
+      "category": "AI 与密码学　/　IETF 个人草案",
+      "when": "12 月 30 日 · 第 03 版",
+      "title": "一条 AI 推理回执能核对哪些信息？",
+      "paragraphs": [
+        "草案把模型权重、推理引擎版本、输入、解码参数和输出关联到一份签名回执，并提供逐位置的哈希日志。持有可信公钥的核验方可以离线检查签名与记录完整性。若要确认服务实际执行了所声明的计算，还需查看相应验证等级要求的证据。"
+      ],
+      "sources": [
+        {
+          "label": "IETF · AI 推理回执草案",
+          "url": "https://datatracker.ietf.org/doc/draft-wick-ai-inference-receipt/03/"
+        }
+      ]
+    },
+    {
+      "category": "身份与认证　/　IETF 个人草案",
+      "when": "12 月 30 日 · 第 02 版",
+      "title": "华为研究人员探讨怎样联合核验智能体的多种凭证",
+      "paragraphs": [
+        "工作负载证书、用户委托和属性凭证各自都有效，委托书却可能指向另一个智能体。草案要求接收方按当前请求核对主体间的关系，并区分可复用的凭证状态与每次调用都需检查的条件。"
+      ],
+      "sources": [
+        {
+          "label": "IETF · 异构凭证核验草案",
+          "url": "https://datatracker.ietf.org/doc/draft-jiang-wimse-heterogeneous-credential/02/"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业　/　智能体安全",
+      "when": "12 月 30 日 · 安全内参报道",
+      "title": "UI-TARS 的代码修复与软件包发布出现不同步",
+      "paragraphs": [
+        "据安全内参报道，研究人员观察到针对 UI-TARS 已知漏洞的利用尝试。项目源代码已修复该问题，但当时分发的 npm 包仍未包含修复。维护者核查部署情况时，应同时确认安装来源、构建记录和实际修复状态。"
+      ],
+      "sources": [
+        {
+          "label": "安全内参 · 事件报道",
+          "url": "https://www.secrss.com/articles/97120"
+        }
+      ]
+    },
+    {
+      "category": "AI 与隐私　/　移动应用",
+      "when": "12 月 30 日中文转述 · 29 日官方说明",
+      "title": "Anthropic 说明 Claude 移动端设备检查测试的处理进度",
+      "paragraphs": [
+        "智源社区转述了 Anthropic 的反欺诈测试说明。公司称移动端测试已关闭、数据采集已停止，相关数据正在删除，测试代码计划通过应用更新移除。公司披露的桌面端测试范围不能直接套用到手机用户。"
+      ],
+      "sources": [
+        {
+          "label": "Anthropic · 官方说明",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "label": "智源社区 · 中文转述",
+          "url": "https://hub.baai.ac.cn/view/61231"
         }
       ]
     },
@@ -141,6 +400,14 @@
     {
       "label": "后续证据",
       "text": "关注 NIST 逐项时间表的版本变化、IKEv2-PQR 是否出现跨实现互通记录，以及 RSI-Index 是否发布同一任务多次运行的分数波动。"
+    },
+    {
+      "label": "增补观察",
+      "text": "从匿名委托到异构凭证核验，再到推理回执，三项工作分别回答谁能转授权、哪些凭证共同支持本次操作、事后能核对哪些记录。设计智能体认证实验时，可以让这三个环节使用同一个任务编号，逐项检查授权范围与执行记录能否对应。"
+    },
+    {
+      "label": "检索覆盖",
+      "text": "本次复查包括中英文媒体、监管机构、企业技术文章、公众号公开转载、IETF 草案和 arXiv 分类列表。预印本按 12 月 30 日列入公开列表的日期收录。IACR ePrint 近期目录未能直接核验，微信内容以可读索引、官网及注明来源的转载为限。"
     }
   ]
 }
