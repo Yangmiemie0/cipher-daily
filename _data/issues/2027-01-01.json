@@ -1,0 +1,703 @@
+{
+  "date": "2027-01-01",
+  "label": "2027 年 1 月 1 日　星期五",
+  "tags": "密码工程 · HQC · 后量子迁移 · 智能体认证 · 大模型评测 · 零知识",
+  "intro": "截至北京时间 2027 年 1 月 1 日 09:01，共 38 条，新增 34 条、补读 4 条。澎湃新闻采访追问如何判断 AI 是否参与安全事件，机器之心拆解了 MatterBench 的三次试测。头条从两款智能体相同的功能测试成绩出发，看密码代码为何还要单列安全验收。",
+  "lead": {
+    "category": "高校与实验室　/　预印本",
+    "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+    "title": "同样有 56 项功能测试通过，为什么安全验收差了 4 项？",
+    "paragraphs": [
+      "深圳大学、浙江大学团队在 CryptoArena 中安排了 62 项密码工程、协议分析和形式化验证任务。表 2 显示，在仅提供标准接口说明的条件下，Gemini 4 Neon 和 GPT-6.3-Astra 都有 56 项通过功能测试。加上安全检查后，前者通过 45 项，后者通过 41 项。两者分别有 11 项和 15 项功能正确却未通过安全检查。",
+      "作者又从中分层抽取 24 项，对比提示中是否列出安全要求。Kimi-K3.2-Flash 在有清单时通过 22 项，只给接口时通过 10 项。这个差值来自配对实验，不能用来调整主榜的 62 项成绩。",
+      "对用智能体编写协议代码的团队，最值得复用的是分开报告功能通过数、安全通过数和超时数。各模型使用各自的执行框架，排名也受工具与超时影响。通过全部已写出的检查仍不等于获得安全证明。"
+    ],
+    "sources": [
+      {
+        "label": "arXiv:2612.47960",
+        "url": "https://arxiv.org/abs/2612.47960"
+      },
+      {
+        "label": "论文全文",
+        "url": "https://arxiv.org/pdf/2612.47960"
+      }
+    ]
+  },
+  "notes": [
+    "Grok 5 两档推理同得 60 分，每题平均输出量相差约 3.05 万个 token。",
+    "HQC 新稿、U-Boot 原型和 POS 芯片出货分别提供了参数、实现与供货证据，三者不能相互替代。",
+    "先读新增，再看末尾四条补读。海外日期沿用原站，arXiv 以公开列表日归期，另列 UTC 提交日。"
+  ],
+  "stories": [
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 1 月 1 日 07:43 · 澎湃新闻采访",
+      "title": "怎样判断安全事件中有没有 AI 参与？",
+      "paragraphs": [
+        "围绕前期报道的银企直联风险，澎湃新闻新采访补充了归因的证据要求。受访者指出，单靠事后日志很难区分人工编写和模型辅助编写的脚本，异常并发等特征也需结合其他情报。",
+        "对银行和企业，调查时应保存支付指令、身份验证和审批记录，分开核查指令来源与付款授权。这次采访没有给出特定事件由某个模型自主实施的取证结论。"
+      ],
+      "sources": [
+        {
+          "label": "澎湃新闻 · 元旦采访",
+          "url": "https://m.thepaper.cn/newsDetail_forward_34821506"
+        }
+      ]
+    },
+    {
+      "category": "大模型与评测",
+      "when": "新增 · Artificial Analysis 12 月 31 日 · IT之家 1 月 1 日 08:01",
+      "title": "Grok 5 开放测试，两个推理档同得 60 分",
+      "paragraphs": [
+        "SpaceXSI 于 12 月 31 日宣布推出 Grok 5 测试版。IT之家报道，Grok 5 测试版首批向 Ultra 订阅用户和获邀者开放。第三方机构 Artificial Analysis 的综合指数中，Max、High 均为 60 分，Medium 为 57 分，Low 为 48 分。",
+        "Max 与 High 平均每题分别输出约 7.36 万和 4.31 万个 token。同一取整分数下，研究者可先比较预算，再测目标任务。综合分数不代表密码协议实现能力，也未核实所有用户都可通过 API 调用。"
+      ],
+      "sources": [
+        {
+          "label": "SpaceXSI · 测试版公告",
+          "url": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "label": "Artificial Analysis · 分档数据",
+          "url": "https://artificialanalysis.ai/models/grok-5"
+        },
+        {
+          "label": "第三方评测说明",
+          "url": "https://artificialanalysis.ai/articles/grok-5"
+        },
+        {
+          "label": "IT之家 · 测试范围",
+          "url": "https://www.ithome.com/1/050/682.htm"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 12 月 31 日 21:18 · 企业披露经媒体转述",
+      "title": "城商行采购密码组件，验收时要测哪些业务？",
+      "paragraphs": [
+        "《国际金融报》援引宇信科技消息，微通新成中标一家城商行的密评密码算法组件服务采购项目。从验收角度，可分别检查柜面认证、渠道传输加密和支付签名验签。银行名称和中标日未明确，尚无验收、投产或后量子算法启用证据。"
+      ],
+      "sources": [
+        {
+          "label": "国际金融报 · 企业消息",
+          "url": "https://ifnews.com/article/2026/12/31/899392.html"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 12 月 31 日报道 · 企业累计口径",
+      "title": "国芯科技称抗量子金融 POS 芯片累计出货超百万颗",
+      "paragraphs": [
+        "新浪财经梳理国芯科技披露数据，所报数量截至 12 月，为累计芯片出货量。密码卡应用出货与部分车规产品客户验证属于不同阶段。判断支付端迁移进度还缺装机数量、固件配置和实际交易采用的算法，不能据此推算抗量子交易占比。"
+      ],
+      "sources": [
+        {
+          "label": "新浪财经 · 产品与交付阶段",
+          "url": "https://finance.sina.com.cn/stock/observe/2026-12-31/doc-inkfzqia4718240.shtml"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选",
+      "when": "新增 · 机器之心 12 月 31 日报道 · 榜单截图标注 12 月 30 日",
+      "title": "MatterBench 的 37.5% 是怎样算出来的？",
+      "paragraphs": [
+        "《机器之心》介绍清华大学、上海人工智能实验室等团队的 MatterBench。120 道材料科研问题覆盖十类材料与八个研发阶段，跨阶段题要求各阶段均通过验证。每题独立测试三次，先算该题通过率，再跨题平均。",
+        "文中 GPT-6.3-Astra 的 37.5% 是该口径下的单次通过率。若改报三次里至少成功一次，衡量的就是重试收益。核对到署名转载《AI独立做材料研究，GPT 6.3 Astra通过率仅37.5%！》及文内链接，未取得微信直链，未独立重算榜单。"
+      ],
+      "sources": [
+        {
+          "label": "机器之心 · 署名转载全文",
+          "url": "https://www.wangssgh.com/news/LFGH1DB10511AQHO?id=LFGH1DB10511AQHO"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 开发者原帖 12 月 30 日 · 财联社北京时间 12 月 31 日报道",
+      "title": "Waystone 修订了新型比特币输出的签名要求",
+      "paragraphs": [
+        "开发者在更新帖里说明，新输出类型将保留 secp256k1 选项。财联社报道，此次调整允许继续单独使用原有签名，钱包开发者可自行安排迁移。提案尚无确定激活日期，钱包兼容性和全网采用情况仍待验证。"
+      ],
+      "sources": [
+        {
+          "label": "Delving Bitcoin · 开发者更新",
+          "url": "https://delvingbitcoin.org/t/waystone-updates/4108"
+        },
+        {
+          "label": "财联社 · 更新背景",
+          "url": "https://www.cls.cn/detail/2578464"
+        }
+      ]
+    },
+    {
+      "category": "编码密码　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 29 日提交（UTC）",
+      "title": "HQC 参数研究有了新稿，引用时应写哪个版本？",
+      "paragraphs": [
+        "作者在同一篇论文里给出 Square-Noise 方案和一组研究用 HQC 参数，讨论如何为公钥加密建立从搜索到判定的安全归约。做通信量对比时应分开列出两个方案，注明所用参数表。",
+        "作者在 arXiv 备注中写明 11 月已投稿 PQCrypto 2027。12 月 31 日是公开列表日期，未据此认定录用或 HQC 标准参数已经变更。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.47245",
+          "url": "https://arxiv.org/abs/2612.47245"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.47245"
+        }
+      ]
+    },
+    {
+      "category": "后量子迁移　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 29 日提交（UTC）",
+      "title": "树莓派上验证同一内核，1,925 毫秒花在了哪里？",
+      "paragraphs": [
+        "研究者给 U-Boot 增加 ML-DSA-65 内核认证，在树莓派 4B 上验证同一个未压缩内核。RSA-2048 路径耗时 283 毫秒，ML-DSA-65 路径为 1,925 毫秒。两项都计入证书解析、公钥摘要计算与比对、签名验证。",
+        "实验中的 U-Boot 自身未签名，预置摘要从未受保护的 SD 卡加载。若要把结果用于设备采购，还需核实首级启动代码和摘要的保护方式，不能把 6.8 倍当作纯验签开销。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.47454",
+          "url": "https://arxiv.org/abs/2612.47454"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.47454"
+        }
+      ]
+    },
+    {
+      "category": "认证协议　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "智能体离线后，服务端怎样要求追加身份证明？",
+      "paragraphs": [
+        "论文让 A2A 服务端在长任务中发出挑战，客户端用绑定持有者的可验证出示材料应答。双方消息都关联任务，签名密钥由独立组件持有。",
+        "作者用 ProVerif 验证六项性质，同时区分了任务绑定和 TLS 通道绑定。协议评审还要问，客户端重新连接时，先前出示的凭证能否继续使用？形式化结论取决于通道和签名组件假设。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48473",
+          "url": "https://arxiv.org/abs/2612.48473"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48473"
+        }
+      ]
+    },
+    {
+      "category": "后量子授权　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "委托转手八次，服务端能否离线核验完整授权链？",
+      "paragraphs": [
+        "EPA 将请求认证与委托扩展分开，每把延续密钥只给一次后续授权签名。内嵌公钥、扩展八次时，作者测得两种 LM-OTS 配置的公开令牌比 ML-DSA-65 方案小 79.8% 和 71.8%。",
+        "本地授权服务器方案在五个应用中平均时延均更低。选择离线核验的代价还包括保存一次性密钥的使用状态，尤其要考虑崩溃恢复。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48789",
+          "url": "https://arxiv.org/abs/2612.48789"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48789"
+        }
+      ]
+    },
+    {
+      "category": "隐私与授权　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "只出示这次请求用到的权限，能省多少字节？",
+      "paragraphs": [
+        "SACT 让验证方沿授权历史检查每项被使用的权限，隐藏无关部分。根令牌含 128 项权限时，作者的选择性出示占 2.8 kB，对照 Biscuit 为 9.6 kB，所测平铺式 Delegate SD-JWT 为 10.0 kB。披露项增加后优势缩小，部署还要测验证时延。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48687",
+          "url": "https://arxiv.org/abs/2612.48687"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48687"
+        }
+      ]
+    },
+    {
+      "category": "零知识与评测　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "零知识证明能保证模型没见过测试集吗？",
+      "paragraphs": [
+        "ZK-PAC Auditing 分析了模型私下筛选和测试集反复使用对总体结论的影响。证明可以确认隐藏样本上的得分计算无误，但若先看测试结果再选模型，分数仍可能偏高。文章提出记录模型承诺顺序、随机选题与累计披露预算，仍需可信的抽样过程。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.47658",
+          "url": "https://arxiv.org/abs/2612.47658"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.47658"
+        }
+      ]
+    },
+    {
+      "category": "可验证计算　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "P⁴Bench 公开可验的证明，保留解题过程",
+      "paragraphs": [
+        "研究者公开题目、验证电路与评分规则，让提交者交出带签名的 Groth16 证明。七款模型在 51 道已有解的题目上有得分，另外 35 道开放题均未通过。",
+        "固定输出、放宽到最高 256k 的重新评分改变了前两名的次序。读榜时应同时保存解码和计分规则，证明只能核验电路所表达的条件。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.47714",
+          "url": "https://arxiv.org/abs/2612.47714"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.47714"
+        }
+      ]
+    },
+    {
+      "category": "对称密码与隐私计算　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "同态转密每比特 4.8 毫秒，怎样折算业务成本？",
+      "paragraphs": [
+        "Simplicity 将滤波线性反馈移位寄存器用于混合同态加密。作者在所选 128 位安全参数下报告，最快单线程配置的转密时延为每比特 4.8 毫秒，双线程降至 2.6 毫秒。比较远端隐私计算方案时，仍应单列批处理规模、网络传输和后续同态运算。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.49159",
+          "url": "https://arxiv.org/abs/2612.49159"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.49159"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "category": "高校与实验室　/　个人草案",
+      "when": "新增 · 12 月 31 日 · draft-liu-lamps-tsp-zyhw-01",
+      "title": "时间戳服务的一次性挑战，能保证只收费一次吗？",
+      "paragraphs": [
+        "鹏城实验室和中国电信研究人员提出，在 HTTPS 层把匿名成员证明与完整时间戳请求绑定，保留现有时间戳令牌格式。01 版较 00 版明确，跨连接重新授权不保证请求去重、只收费一次或取回原结果。若业务有截止时间，重试得到的新时间也可能不合要求。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-liu-lamps-tsp-zyhw/"
+        },
+        {
+          "label": "逐行版本差异",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-liu-lamps-tsp-zyhw-01"
+        }
+      ]
+    },
+    {
+      "category": "密钥交换与认证　/　IRTF 研究组草案",
+      "when": "新增 · 12 月 31 日 · draft-irtf-t2trg-security-setup-iot-devices-08",
+      "title": "物联网设备扫码入网以后，还保留什么密钥？",
+      "paragraphs": [
+        "T2TRG 的 08 版扩写了 EAP-NOOB 示例，说明带外消息如何衔接密钥确认，设备怎样保存持久密钥材料 Kz 和相关状态，以便日后重新认证。它整理初始化流程和术语，未另行规定所有设备必须采用这一机制。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-irtf-t2trg-security-setup-iot-devices/"
+        },
+        {
+          "label": "逐行版本差异",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-irtf-t2trg-security-setup-iot-devices-08"
+        }
+      ]
+    },
+    {
+      "category": "标准与实践　/　个人草案",
+      "when": "新增 · 12 月 31 日 · draft-schrock-human-authorization-binding-02",
+      "title": "用户点了同意，收货方如何核对实际订单？",
+      "paragraphs": [
+        "02 版把核验结果明确写成批准、拒绝、不匹配、未能证明四类。接收方要把签名决定、订单记录和拟执行操作相互比对。缺少证据时保留未能证明状态，有助于审计系统区分资料缺失与用户拒绝。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-schrock-human-authorization-binding/"
+        },
+        {
+          "label": "逐行版本差异",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-schrock-human-authorization-binding-02"
+        }
+      ]
+    },
+    {
+      "category": "标准与实践　/　个人草案",
+      "when": "新增 · 12 月 31 日 · draft-mcguinness-oauth-id-continuation-assertion-03",
+      "title": "用户离线后，下一跳服务凭什么接续授权？",
+      "paragraphs": [
+        "OAuth 身份延续断言 03 版更明确地要求可信签发方关联此前兑换产生的有效授权，并确认允许延续。下一跳是否签发新的 ID-JAG 仍由身份提供方决定，不能从上一跳成功推断整条链都获许可。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-id-continuation-assertion/"
+        },
+        {
+          "label": "逐行版本差异",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-mcguinness-oauth-id-continuation-assertion-03"
+        }
+      ]
+    },
+    {
+      "category": "标准与实践　/　个人草案",
+      "when": "新增 · 12 月 31 日 · draft-sagiri-agent-accepted-accountability-06",
+      "title": "智能体换负责人，先前的委托要重新确认吗？",
+      "paragraphs": [
+        "Delegrant 06 版将措辞从已向新负责人披露进一步收紧为经其接受。除有限的连续运行清单外，受托方须获接受才能延续权限。提案给出本地验证规则，尚需验证实际组织变更如何同步到各资源端。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-sagiri-agent-accepted-accountability/"
+        },
+        {
+          "label": "逐行版本差异",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-sagiri-agent-accepted-accountability-06"
+        }
+      ]
+    },
+    {
+      "category": "标准与实践　/　个人草案",
+      "when": "新增 · 12 月 31 日 · draft-ferro-tiptop-orbitsunflower-00",
+      "title": "隔离网络能否在 DNSSEC 签名过期后继续解析？",
+      "paragraphs": [
+        "00 版提出由运营者签署额外截止时间。按该实验模式配置的解析器可以在限定期内继续应答，但须标明签名已过期，不能标为已认证。这里延长的是有限的名称服务可用期，签名本身的有效期没有改变。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-ferro-tiptop-orbitsunflower/"
+        }
+      ]
+    },
+    {
+      "category": "标准与实践　/　个人草案",
+      "when": "新增 · 12 月 31 日 · draft-jones-outerprise-pqc-evidence-demonstration-00",
+      "title": "从 Ed25519 迁移到 ML-DSA-87，第三方拿到什么？",
+      "paragraphs": [
+        "Outerprise 00 版以冻结的文件为例，要求跨机构传递精确的签名字节，并返回经认证的审查结果。算法实现测试、迁移过程记录和数学验签各自回答不同问题，示范流程本身不能替代合规认定。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-jones-outerprise-pqc-evidence-demonstration/"
+        }
+      ]
+    },
+    {
+      "category": "标准与实践　/　个人草案",
+      "when": "新增 · 12 月 31 日 · draft-zotrus-acme-email-extensions-00",
+      "title": "ACME 邮箱验证尝试减少对收件系统的依赖",
+      "paragraphs": [
+        "00 版提出通过 ACME 的 HTTPS 通道提交邮箱验证码，另设与当前订单和证书签名请求摘要关联的 DNS TXT 途径。两种扩展仍属实验提议，证书机构和客户端是否互通有待测试。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-zotrus-acme-email-extensions/"
+        }
+      ]
+    },
+    {
+      "category": "可验证推理　/　个人草案",
+      "when": "新增 · 12 月 31 日 · draft-wick-ai-cross-silicon-handoff-00",
+      "title": "AI 执行到一半更换加速器，回执应记录什么？",
+      "paragraphs": [
+        "继训练和推理回执后，这份独立的 00 版草案把范围扩展到执行中途的检查点交接，定义回执格式和离线核验流程。逐位一致是设计目标，验证签名无法单独证明两种硬件完成了相同数值计算。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-wick-ai-cross-silicon-handoff/"
+        }
+      ]
+    },
+    {
+      "category": "大模型评测　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "云端模型换成了量化版，如何复核服务声明？",
+      "paragraphs": [
+        "PrecisionProbe 用 30 次单 token 查询检查模型行为。四款模型在匹配的 bnb-INT8 设置下检出率均为 100%，未见过的量化方案为 88% 至 100%。结果取决于参考配置，统计差异本身不能证明服务商故意替换模型。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48428",
+          "url": "https://arxiv.org/abs/2612.48428"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48428"
+        }
+      ]
+    },
+    {
+      "category": "内容溯源　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "文本经历改写后，32 位水印还能读出多少？",
+      "paragraphs": [
+        "UniCoMark 联合设计采样和纠错恢复。在 512 token、32 位载荷、15% 词元级混合编辑下，作者报告整条消息恢复准确率为 88%。该指标衡量水印恢复，无法替代签名验真。作者备注称获 ICLR 2027 接收，本文按可读预印本收录。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48677",
+          "url": "https://arxiv.org/abs/2612.48677"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48677"
+        }
+      ]
+    },
+    {
+      "category": "多智能体隐私　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 29 日提交（UTC）",
+      "title": "只提醒保密，可能连该交付的信息也少了",
+      "paragraphs": [
+        "在 1.4 万次模拟协作中，研究者比较了事前提醒和由安全员智能体阅读消息并反馈。在五款模型中的三款上，后者使泄露减少 21% 至 77%，应共享信息量未显著下降。结果未覆盖全部模型，试点也应统计正常业务受阻比例。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48831",
+          "url": "https://arxiv.org/abs/2612.48831"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48831"
+        }
+      ]
+    },
+    {
+      "category": "智能体授权　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "采购助手什么时候该再问一次用户？",
+      "paragraphs": [
+        "论文把用户给出的估值转成判定条件，只在已有证据无法决定时追问。模拟实验中，先问整体报价的混合策略比逐次确认少问 83%。该结论依赖固定、可加的属性估值，未声明的附加条件仍需人工确认。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48523",
+          "url": "https://arxiv.org/abs/2612.48523"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48523"
+        }
+      ]
+    },
+    {
+      "category": "隐私计算　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "联邦学习只披露低维投影，能否筛出异常更新？",
+      "paragraphs": [
+        "RADAR 对客户端更新加掩码，由打乱方去掉身份，聚合方取得低维投影用于筛选。作者在两套数据集的 80 种设置中有 63 种取得最高或并列最高结果。部署前要核对密钥中心不串谋的假设，以及投影本身泄露的信息。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48257",
+          "url": "https://arxiv.org/abs/2612.48257"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48257"
+        }
+      ]
+    },
+    {
+      "category": "联邦学习　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "只回滚模型，无法处理持续提交异常更新的客户端",
+      "paragraphs": [
+        "研究者在信息论隐私联邦子模型学习中组合回滚检测和按需协作核验。一个大规模模拟设置下，混合机制的完成时间为无对手基线的 1.023 倍，主动核验为 1.608 倍。这是特定模拟的完成时间，不能推算真实广域网时延。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48150",
+          "url": "https://arxiv.org/abs/2612.48150"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48150"
+        }
+      ]
+    },
+    {
+      "category": "差分隐私　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "用小模型生成合成表格，隐私预算影响下游效用",
+      "paragraphs": [
+        "SAGE 使用低秩微调和按表结构筛选的生成流程。作者报告，无差分隐私时下游得分达到真实数据的 96.7%，隐私参数 ε 为 1 时为 85.8%。这组比例衡量效用，复用结果还需核对隐私会计和发布对象。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48084",
+          "url": "https://arxiv.org/abs/2612.48084"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48084"
+        }
+      ]
+    },
+    {
+      "category": "数据脱敏　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 30 日提交（UTC）",
+      "title": "只复核风险最高的一成文本，能把人力用在哪里？",
+      "paragraphs": [
+        "PrivSpec 用稀疏自编码器标出可能泄露身份的上下文。作者在 10% 审阅预算下报告高风险筛选精确率为 80% 至 90%。精确率只描述被选中的文本，仍需抽检未送审部分才能估计漏检。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.48374",
+          "url": "https://arxiv.org/abs/2612.48374"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.48374"
+        }
+      ]
+    },
+    {
+      "category": "硬件与模型安全　/　预印本",
+      "when": "新增 · arXiv 12 月 31 日列出 · 12 月 29 日提交（UTC）",
+      "title": "关键权重保护能装进一张小表吗？",
+      "paragraphs": [
+        "CAM-Shield 用关联存储器保留关键权重的地址和值。3B 模型上分别测得的三组权重各自能装进 8,192 项的表，三组数量相加为 9,657。工程选型还需测集合重叠与联合覆盖，单项用量不足以确定总容量。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.47206",
+          "url": "https://arxiv.org/abs/2612.47206"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.47206"
+        }
+      ]
+    },
+    {
+      "category": "行业观察",
+      "when": "新增 · 12 月 31 日 · 虎符智库署名评论",
+      "title": "安全团队开始追问，凭据失效能否被验证？",
+      "paragraphs": [
+        "《安全内参》刊载虎符智库年度观察，讨论智能体权限、凭据和软件发布链。可把其中的运维问题落到一项验收上，撤销凭据后，从资源端观察旧授权何时真正停止生效。文章属于产业评论，未据此采信市场规模或厂商迁移时间。"
+      ],
+      "sources": [
+        {
+          "label": "安全内参 · 虎符智库全文",
+          "url": "https://www.secrss.com/articles/97175"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选",
+      "when": "补读 · 12 月 30 日署名转载 · 12 月 31 日智源社区再刊",
+      "title": "量子位演示「纸飞机」中途改口，已经授权的动作怎么办？",
+      "paragraphs": [
+        "量子位（QbitAI）《中国版Skydive来了！「Mossdive纸飞机」正式发布》介绍模思智能的全双工交互演示。用户可在助手跨应用操作时更改要求。评测这类产品，可以分别记录识别到撤回指令、停止动作和外部服务确认取消的时间。",
+        "两处转载来自同一篇文章，未核得微信首发时刻。展示中的对话可打断，尚不能说明已提交的业务动作都能撤销。"
+      ],
+      "sources": [
+        {
+          "label": "量子位 · 署名转载",
+          "url": "https://www.wangssgh.com/news/LFE5JJNH0511DSSR?id=LFE5JJNH0511DSSR"
+        },
+        {
+          "label": "智源社区 · 同文索引",
+          "url": "https://hub.baai.ac.cn/view/61305"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "补读 · 12 月 30 日晚披露 · 12 月 31 日媒体跟进",
+      "title": "MiniMax 披露内部持续安全自检实践",
+      "paragraphs": [
+        "极客公园报道，MiniMax 把内部评估和整改经验用于面向企业的安全服务。第一财经采访还提到，部分能力仅在内部模型或授权测试中提供。企业选型时应核对可用版本、人工复核和响应流程，现有报道不足以量化第三方部署效果。"
+      ],
+      "sources": [
+        {
+          "label": "极客公园 · 12 月 31 日早报",
+          "url": "https://www.geekpark.net/news/376183"
+        },
+        {
+          "label": "第一财经 · 新浪转载",
+          "url": "https://finance.sina.com.cn/roll/2026-12-31/doc-inkfzctn0921552.shtml"
+        }
+      ]
+    },
+    {
+      "category": "标准与实践",
+      "when": "补读 · 12 月 27 日 · 个人草案 00 版",
+      "title": "把后量子公钥直接加进 JWKS，旧客户端还认原来的签名吗？",
+      "paragraphs": [
+        "draft-martinez-oauth-post-quantum-jwks-00 第 9 节比较两种发布方式。直接加入新键时，72 个库版本中有 27 个停止正常工作。按提案嵌套后，72 个版本均能继续验证 RS256。测试范围是身份令牌的向后兼容性，不能据此断言旧库已能验证后量子签名。"
+      ],
+      "sources": [
+        {
+          "label": "IETF Datatracker · 00 版",
+          "url": "https://datatracker.ietf.org/doc/draft-martinez-oauth-post-quantum-jwks/00/"
+        }
+      ]
+    },
+    {
+      "category": "密钥交换与部署",
+      "when": "补读 · Stripe 12 月 15 日更新 · 12 月 31 日为计划节点",
+      "title": "Stripe 的后量子握手覆盖目标到期，完成度仍待确认",
+      "paragraphs": [
+        "Stripe 说明已为部分流量启用后量子密钥交换，计划在年底前把支持范围扩展至控制台和 API 的兼容客户端。查到的状态页仍写着目标日期。未见完成公告或握手覆盖率，证书与签名迁移也另有安排。"
+      ],
+      "sources": [
+        {
+          "label": "Stripe · 迁移进度页",
+          "url": "https://stripe.com/pqc"
+        }
+      ]
+    }
+  ],
+  "reading": {
+    "title": "CryptoArena: Benchmarking Autonomous Cryptographic Engineering and Analysis for LLM Coding Agents",
+    "guide": "先看第 2.3 节如何分层验收，再读第 3.1 节表 2。用 11 除以 56，核对第一名的 19.6% 为什么以功能通过数为分母。接着读第 3.2 节表 3，确认提示清单对照只覆盖 24 项。",
+    "question": "如果让智能体实现带密钥确认的握手，怎样设计一项独立验收，让双方算出相同密钥、却在收到确认以前就接受会话的实现无法通过？",
+    "sources": [
+      {
+        "label": "论文第 4 页起 · 第 2.3 节与表 2、3",
+        "url": "https://arxiv.org/pdf/2612.47960#page=4"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "label": "本期趋势",
+      "text": "从代码评测到代理授权，结果越来越依赖验收条件。功能测试能跑通、决策有签名、设备支持新算法，各自只证明其中一步。还要查安全断言是否覆盖、实际动作是否匹配、协商结果是否落地。"
+    },
+    {
+      "label": "选题启示",
+      "text": "可把协议实现的测试分成密钥一致、身份绑定、确认时刻和失败后状态四组。固定工具和时间预算，在是否提供安全清单两种条件下重复生成，分别报告通过率、超时和跨次波动。"
+    },
+    {
+      "label": "后续跟踪",
+      "text": "关注 HQC 研究参数与正式规范的对应关系、Stripe 兼容客户端的实际覆盖率，以及智能体跨连接重试时授权是否仍有效。优先看规范版本、互操作记录和可复现实验。"
+    },
+    {
+      "label": "检索覆盖",
+      "text": "北京时间 2026 年 12 月 31 日全天及 2027 年 1 月 1 日零点至 09:01，回查近 72 小时及一周内漏项。对照创刊以来五个日期文件，并核对 12 月 29 至 31 日增补前版本。查中外媒体、公众号索引与转载、监管及学会、高校、企业发布与模型评测，浏览 arXiv 安全分类含交叉与修订、AI 等分类，核查 IETF 七日列表及相关版本差异，检索 RFC Editor、NIST 和英欧、国内标准来源。IACR ePrint 近期与两年目录、arXiv 2027 年 1 月安全月表未能读取，会议及部分分类未能逐页核完。微信直链和 MatterBench 榜单未能直接复核。未核得足以单列的新 TLS、MLS 正式规范或 HQC 标准变更。"
+    }
+  ]
+}
