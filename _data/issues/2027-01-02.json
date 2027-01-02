@@ -1,0 +1,689 @@
+{
+  "date": "2027-01-02",
+  "label": "2027 年 1 月 2 日　星期六",
+  "tags": "混合密钥交换 · 车载认证 · TLS · 后量子迁移 · 智能体授权 · 大模型评测",
+  "intro": "截至北京时间 2027 年 1 月 2 日 08:56，本期共 40 条，新增 36 条、补读 4 条。车载混合握手草案把三条消息拆成 40 个数据帧。国内证券基金期货业 App 自愿性网络安全认证正式启动，量子位介绍蚂蚁全双工语音模型，项目仓库披露了不同后端下的分数差异。",
+  "lead": {
+    "category": "密钥交换与认证　/　个人草案",
+    "when": "新增 · 1 月 1 日 · draft-gecse-hpqc-ke-768-00",
+    "title": "三条握手消息要发 40 个数据帧，最后一帧丢了怎么办？",
+    "paragraphs": [
+      "HPQC-KE/768 把车载网关与电子控制单元的密钥建立放到 CAN FD 总线上。1 月 1 日提交的是首版互联网草案，正文描述协议第 2 版，与早先仅见于预印本的第 1 版不互通。第 2 版把设备标识纳入握手记录，改用 X-Wing 组合 X25519 与 ML-KEM-768，并以预置对称密钥完成双向认证。每辆车的每对设备都需要独立的身份密钥。",
+      "第 4 节给出三条消息的长度，分别为 1,256、1,160 和 24 字节，合计 2,440 字节。按草案的分段方式，首帧载荷 62 字节，后续帧各 63 字节，三条消息分别需要 20、19 和 1 帧。40 帧只计数据帧，尚需流量控制，也未计算重发。",
+      "第 6.2 节规定，控制单元验过第三条消息才用新密钥发送。网关发出第三条后暂时接受两把密钥，收到能用新密钥验证的消息才切换发送密钥。两秒内没观察到对端使用新密钥，网关就丢弃新密钥并重启握手。",
+      "这套安排让研究者能够分别测量密钥派生、确认和首次使用。作者明示尚无独立评审。帧数来自格式计算，超时时间来自提案，实际总线负载下的完成率和尾时延仍待测量。"
+    ],
+    "sources": [
+      {
+        "label": "Datatracker 原文",
+        "url": "https://datatracker.ietf.org/doc/draft-gecse-hpqc-ke-768/"
+      }
+    ]
+  },
+  "notes": [
+    "车载协议要区分握手消息、传输帧和密钥启用三个口径。混合 TLS 新提案中，单方向的密钥交换字段就有 1,701 字节。",
+    "CELE 把工程任务拆成多个检查点。九种模型与工具的组合在完整任务上的首次通过率都低于 12%。",
+    "本期先列新增，再列四条补读。海外日期沿用原站，论文提交日和公开列出日分别标注。"
+  ],
+  "stories": [
+    {
+      "category": "TLS 与后量子迁移　/　个人草案",
+      "when": "新增 · 1 月 1 日 · draft-rosenberg-tls-secp521r1mlkem1024-00",
+      "title": "P-521 与 ML-KEM-1024 的混合组，两端各传 1,701 字节",
+      "paragraphs": [
+        "SecP521r1MLKEM1024 提案面向 TLS 1.3 和 DTLS 1.3。两端都先放 133 字节的曲线公钥，再放 1,568 字节的 ML-KEM 材料。客户端发封装公钥，服务端回密文。两端份额等长，但内容不同。",
+        "第 4.3 节另有一个互操作细节，ECDHE 结果按 66 字节定长保留前导零，再接 32 字节的 ML-KEM 秘密。98 字节是组合秘密的长度。1,701 字节只计单方向 key_exchange 字段。RFC 9954 提供混合框架，这个新组尚处个人提案阶段。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-rosenberg-tls-secp521r1mlkem1024/"
+        },
+        {
+          "label": "RFC 9954 · 混合密钥交换框架",
+          "url": "https://www.rfc-editor.org/rfc/rfc9954.html"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 2027 年 1 月 1 日启动 · 2026 年 12 月 25 日公告",
+      "title": "证券基金期货业 App 开展网络安全认证，小程序也在范围内",
+      "paragraphs": [
+        "中国网络安全审查认证和市场监管大数据中心正式开展这项自愿性认证。范围包括相关机构运营的查询、交易、业务办理类移动应用和小程序。依据包括 JR/T 0192-2020 和 JR/T 0240-2021。",
+        "运营方要分别准备技术验证、初始现场检查与获证后监督材料。对认证协议研究，技术测试可以观察登录和交易确认流程，现场检查还要看个人信息保护制度的落实。业务启动公告本身不提供获证名单。"
+      ],
+      "sources": [
+        {
+          "label": "认证中心 · 通知第 1、2 项",
+          "url": "https://www.isccc.gov.cn/xxgk1/zxgg/202612/t20261225_12142.htm"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选",
+      "when": "新增 · 量子位 1 月 1 日报道 · 模型仓库 2026 年 12 月 31 日有提交",
+      "title": "蚂蚁 LLaDA3.0-Live 的全双工语音评测，换掉后端模型会怎样？",
+      "paragraphs": [
+        "量子位（QbitAI）《开源第一！蚂蚁LLaDA3.0-Live把语音AI卷进全双工，扩散自回归双轨并行》展示了用户在模型说话时改变指令的过程。团队开放中英文语音模型，并演示语音与桌面智能体异步协作。",
+        "项目仓库注明，Full-Duplex-Bench v3 的 Pass@1 在搭配 DeepSeek4.1-Flash 或 Ling3.3-Flash 时为 53.0%，搭配 Qwen3.5-9B 时为 49.0%。托管 API 的时延还扣除了实测网络往返时间。复现实验要同时记录后端、网络和打断后的任务状态，暂不据标题认定独立排名。"
+      ],
+      "sources": [
+        {
+          "label": "量子位 · 官网同文",
+          "url": "https://www.qbitai.com/2027/01/520456.html"
+        },
+        {
+          "label": "项目仓库 · 评测图注",
+          "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
+        },
+        {
+          "label": "模型卡",
+          "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+        }
+      ]
+    },
+    {
+      "category": "高校与实验室　/　技术报告预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "CELE 的 135 道工程题，为何九个模型的整题通过率都不到 12%？",
+      "paragraphs": [
+        "浙江大学、南京航空航天大学等团队提出 CELE，覆盖系统加固、集成与生命周期管理、后量子迁移。它与昨天介绍的 CryptoArena 是两套独立评测。CELE 同时检查任务结果与中间证据，任何必需检查点失败都会使整题失分。",
+        "表 2 中，Gemini 配合 Antigravity 的整题首次通过率为 11.85%，Qwen 配合 Claude Code 为 10.37%。研究者把失败追溯到密码逻辑、状态恢复等环节。各模型的执行框架不同，任务和打分规则也与 CryptoArena 不同，不能把两张榜相减来判断能力涨跌。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.49781",
+          "url": "https://arxiv.org/abs/2612.49781"
+        },
+        {
+          "label": "论文表 2 与图 3",
+          "url": "https://arxiv.org/pdf/2612.49781"
+        }
+      ]
+    },
+    {
+      "category": "后量子迁移　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "密码管理器支持混合握手，保险库恢复也受到同样保护吗？",
+      "paragraphs": [
+        "作者在 2026 年 12 月 10 至 12 日收集 18 款产品的材料，测得 28 个服务端点中有 27 个接受混合密钥交换。他们另行梳理保险库、共享和账户恢复环节的密钥依赖。",
+        "端点协商只能说明传输层支持情况。恢复功能可能有单独的密钥保护路径，部分产品细节来自文档推断。选型时应按环节标出实测、产品文档和推断的证据等级。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50981",
+          "url": "https://arxiv.org/abs/2612.50981"
+        }
+      ]
+    },
+    {
+      "category": "混合密钥建立　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "换一对组件，混合 KEM 组合器的开销排序还成立吗？",
+      "paragraphs": [
+        "作者选取 RFC 10024 的拼接组合器与 LAMPS 复合 ML-KEM 组合器共同覆盖的三对组件，逐项比较输出长度、可用上下文位数和 Keccak 置换次数。",
+        "本文最值得复用的是实验设计。把组件对放在行、组合器放在列，检查各指标差值的方向是否一致。置换次数不能直接折算成跨平台握手时延，三对组件也不能代表所有组合。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50957",
+          "url": "https://arxiv.org/abs/2612.50957"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.50957"
+        },
+        {
+          "label": "RFC 10024",
+          "url": "https://www.rfc-editor.org/rfc/rfc10024.html"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 1 月 1 日 · Federal News Network 采访",
+      "title": "美国联邦机构做后量子迁移，采购预算能否跟上？",
+      "paragraphs": [
+        "受访者提到，机构编制年度预算要提前一年以上，临时拨款环境也影响专项经费。报道建议先盘点架构中建立信任的位置，再判断哪些系统要先升级。",
+        "上期关注的是算法使用要求。这次采访补充了旧设备采购、项目预算与实施之间的时间差。尚无据此推算各机构完成率的数据。"
+      ],
+      "sources": [
+        {
+          "label": "Federal News Network · 采访全文",
+          "url": "https://federalnewsnetwork.com/cybersecurity/2027/01/agencies-on-the-hook-for-cryptographic-transition-in-2027/"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 纽约州当地 1 月 1 日生效",
+      "title": "纽约州前沿 AI 事故报告规则，72 小时之外还有一项 24 小时要求",
+      "paragraphs": [
+        "财联社报道纽约州 RAISE 法案生效。按州《一般商业法》第 1422 条第 3 款，前沿模型开发者须在认定发生重大安全事件，或获知足以合理相信事件已发生的事实后 72 小时内向主管办公室报告。",
+        "如发现事件造成迫在眉睫的死亡或严重人身伤害风险，还须在 24 小时内向适当的有管辖权机构披露。适用主体和事件均有法定范围。工程团队可分别记录发现线索、形成判断与报告的时间，避免只留故障发生时间。"
+      ],
+      "sources": [
+        {
+          "label": "纽约州参议院 · 第 1422 条",
+          "url": "https://www.nysenate.gov/legislation/laws/GBS/1422"
+        },
+        {
+          "label": "财联社 · 新闻报道",
+          "url": "https://www.cls.cn/detail/2579291"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 1 月 1 日施行 · 广州市政府网站 2026 年 12 月 23 日公布",
+      "title": "广州将公共数据目录和 AI 适配测试写入地方条例",
+      "paragraphs": [
+        "《广州市人工智能发展促进条例》第六、七条分别规定每年公布开放和授权运营的公共数据资源目录，组织建设应用中试基地和软硬件适配测试服务平台。研究机构可以跟踪具体目录、授权条件和平台开放日期。条例生效不代表所有数据已经开放。"
+      ],
+      "sources": [
+        {
+          "label": "广州市政府 · 条例全文",
+          "url": "https://www.gz.gov.cn/szgzkfgx/zdgz/content/post_11167771.html"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 1 月 1 日联合早报报道 · 事件披露于 2026 年 12 月 31 日",
+      "title": "Anthropic 确认部分标题误传给反欺诈服务商",
+      "paragraphs": [
+        "Anthropic 的帮助中心说明，误传给 Sift 的内容包括部分对话、项目和生成内容的标题。标题有时会直接引用提示词。少数授权移动端访问位置的用户还可能涉及位置数据。这次披露与此前报道的移动设备检查测试涉及不同的数据流。",
+        "厂商建议移动端升级到 1.260709 或更高版本，网页端刷新，桌面端重启。公司称正在审计与其他供应商共享的数据。公开信息尚不足以确认所有历史副本的清理状态。"
+      ],
+      "sources": [
+        {
+          "label": "Anthropic · 影响范围与用户建议",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+        },
+        {
+          "label": "联合早报 · 1 月 1 日报道",
+          "url": "https://www.zaobao.com.sg/news/world/story20270101-10235527"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选",
+      "when": "新增 · 量子位 1 月 1 日跟进 · GitHub 2026 年 12 月 31 日问题记录",
+      "title": "Codex 桌面端代码变更上报争议，修复与清理要分开看",
+      "paragraphs": [
+        "量子位《OpenAI也在偷偷回传用户隐私数据》转述产品负责人回应，部分代码差异上报未正确遵循分析开关，服务端已部署丢弃相关事件的补丁。公开问题单记录了用户反馈。",
+        "上报、保留和用于训练是三个不同问题。负责人称关闭训练的设置仍有效，历史误传数据的删除进度未独立核实。企业可以分别核查客户端版本、遥测设置和数据保留记录。"
+      ],
+      "sources": [
+        {
+          "label": "量子位 · 署名转载",
+          "url": "https://www.wangssgh.com/news/LFIM7G490511DSSR?id=LFIM7G490511DSSR"
+        },
+        {
+          "label": "GitHub · 公开问题记录",
+          "url": "https://github.com/openai/codex/issues/71902"
+        }
+      ]
+    },
+    {
+      "category": "AI 与密码工程　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "PQ-Forge 把密码资产清单接入持续集成",
+      "paragraphs": [
+        "原型结合语法树、手写规则和分类模型，把源代码识别结果接到迁移建议、复查和密码物料清单生成。作者在 800 条合成条目上报告分类准确率 93.6%。这只能衡量该数据集的分类表现，真实项目仍需独立标注和行为测试。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50982",
+          "url": "https://arxiv.org/abs/2612.50982"
+        }
+      ]
+    },
+    {
+      "category": "可搜索加密　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "Privtopk 在 131,072 条密文中选出前 k 项",
+      "paragraphs": [
+        "作者在 CKKS 上分块筛选候选项并合并结果，控制密文数量增长。其 16 位精度实验相对既有全同态方案最高加速 46.3 倍。密文排序是检索中的一个步骤，检索服务还要计入编码、索引、通信和结果精度。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50193",
+          "url": "https://arxiv.org/abs/2612.50193"
+        }
+      ]
+    },
+    {
+      "category": "智能体支付　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 30 日提交（UTC）",
+      "title": "16 笔转账全部符合规则，却都违背付款人的意图",
+      "paragraphs": [
+        "研究者让六个模型在四种语言条件下处理 120 组配对场景。2,880 个首次回答里，模型提出了 16 笔错误支付，模拟银行的余额、限额和收款人规则全部放行。其中 14 笔本来需要先追问。",
+        "实验将理解、提议、规则检查和记账分别记录，便于定位偏差。数据来自模拟银行，不能外推真实支付损失率。对授权系统，值得单独度量应当暂停并澄清时的执行率。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50560",
+          "url": "https://arxiv.org/abs/2612.50560"
+        }
+      ]
+    },
+    {
+      "category": "大模型评测　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "审计 15 套智能体基准，谁来检验判分器？",
+      "paragraphs": [
+        "Verifier² 结合题面、测试、参考解和执行过程提出判分问题，再由另一模型复核。它在已知缺陷测试集上找回 70%，同模型单句提示为 51%。作者还发现，移除可疑试题后排名变化小，可能源于检验灵敏度不足。模型复核仍需维护者确认。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50941",
+          "url": "https://arxiv.org/abs/2612.50941"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 1 月 1 日 · 运营商消息经 IT之家报道",
+      "title": "中国联通元景算力接入腾讯 WorkBuddy",
+      "paragraphs": [
+        "据报道，用户可通过 WorkBuddy 桌面端或手机端调用联通元景 MaaS 平台，免去单独配置第三方 API 的步骤。活动页面列出 1 月 1 日至 2 月 28 日试商用安排。",
+        "调用入口和计费方式已有说明。若用于企业材料处理，仍要核实服务链路中的账号授权、日志留存和实际模型版本，资费信息无法回答这些问题。"
+      ],
+      "sources": [
+        {
+          "label": "IT之家 · 试商用说明",
+          "url": "https://m.ithome.com/mip/html/1050822.htm"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选",
+      "when": "新增 · 量子位 1 月 1 日 · 署名转载和产品页",
+      "title": "Meta-Infer 宣布开放推理引擎，怎样核对吞吐量？",
+      "paragraphs": [
+        "《一家一直盈利的AI Infra企业，竟然把自家推理引擎代码全开源了》转述是石科技按 Apache 2.0 开放 Meta-Infer 的消息。厂商产品页介绍了预填充与解码分开调度、调整缓存和通信的思路。",
+        "复现时要固定显卡、并发数、输入长度和首字输出时间。未核到对应版本代码仓库和完整许可证清单，文章中的成本收益仍属企业测算。"
+      ],
+      "sources": [
+        {
+          "label": "量子位 · 署名转载",
+          "url": "https://www.wangssgh.com/news/LFIPOPF50511DSSR?id=LFIPOPF50511DSSR"
+        },
+        {
+          "label": "是石科技 · 产品说明",
+          "url": "https://meta-stone.com/meta-infer"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 1 月 1 日界面新闻报道 · 具体开工日未披露",
+      "title": "章鱼动力在北京启动灵巧手中试产线",
+      "paragraphs": [
+        "界面新闻报道，章鱼动力的海淀中试产线近期开工，月产能规划数百台。另建工厂和年产约两万台仍为规划。若用这批设备开展具身模型测试，需先确认交付批次及软硬件版本一致性。"
+      ],
+      "sources": [
+        {
+          "label": "界面新闻 · 记者报道",
+          "url": "https://www.jiemian.com/article/15513247.html"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "新增 · 美国当地 1 月 1 日 · 既有政策进入采购节点",
+      "title": "美国国家安全系统新采购进入 CNSA 2.0 合规节点",
+      "paragraphs": [
+        "按 NSA 对 CNSSP 15 的说明，除另有规定外，国家安全系统的新采购从这一日期起须符合 CNSA 2.0。供应商应核对具体产品适用的技术要求和例外。该节点针对特定系统和新增采购，不能据此认定全部存量设备已经换完。"
+      ],
+      "sources": [
+        {
+          "label": "NSA · CNSA 2.0 常见问题",
+          "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/1/1/CSI_CNSA_2.0_FAQ_.PDF#page=12"
+        }
+      ]
+    },
+    {
+      "category": "DNSSEC　/　个人草案",
+      "when": "新增 · 1 月 1 日 · draft-ferro-tiptop-orbitsunflower-01",
+      "title": "隔离网络的过期记录，客户端要求自行校验时还能取回吗？",
+      "paragraphs": [
+        "昨天介绍的 00 版允许设置检查禁用位 CD 的客户端取回标为不可用的数据。01 版删除这项例外，要求无论 CD 如何设置，都按表 1 处理不可用数据。作者给出的原因是部分转发器总会设置 CD，却不自行验证。该变化只适用于提案描述的隔离环境。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-ferro-tiptop-orbitsunflower/"
+        },
+        {
+          "label": "与上版逐行对照",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-ferro-tiptop-orbitsunflower-01"
+        }
+      ]
+    },
+    {
+      "category": "隐私计算　/　个人草案",
+      "when": "新增 · 1 月 1 日 · draft-kale-agntcy-federated-privacy-03",
+      "title": "多租户智能体交换经验，哪些内容不适合直接做安全聚合？",
+      "paragraphs": [
+        "03 版扩展了按观察方核算隐私损失的要求，并讨论交换规则、技能和记忆条目的情形。用于数值更新的裁剪、加噪和安全聚合无法直接套用到这些材料。该架构给出检查范围，尚无统一的跨租户隐私预算。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-kale-agntcy-federated-privacy/"
+        },
+        {
+          "label": "与上版逐行对照",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-kale-agntcy-federated-privacy-03"
+        }
+      ]
+    },
+    {
+      "category": "智能体授权　/　个人草案",
+      "when": "新增 · 1 月 1 日 · draft-gunuganti-agent-approval-evidence-02",
+      "title": "用户同意付款，有没有可以单独核验的记录？",
+      "paragraphs": [
+        "02 版补入完整的审批证据样例。它将一次性令牌与具体动作绑定，用独立审批界面保留用户回执。回执可供接收方核对审批，款项最终是否结算仍需支付机构的证据。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-gunuganti-agent-approval-evidence/"
+        },
+        {
+          "label": "与上版逐行对照",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-gunuganti-agent-approval-evidence-02"
+        }
+      ]
+    },
+    {
+      "category": "支付认证　/　个人草案",
+      "when": "新增 · 1 月 1 日 · draft-wright-payment-verdict-intent-02",
+      "title": "没有按时收到裁决和裁决被拒，支付方如何区分？",
+      "paragraphs": [
+        "02 版细化截止时间和检查状态，分别表示未按时收到记录、记录暂缓或被拒等结果。付款依赖指定核验方及其裁决规则。采用该机制时，还要确认核验方实际检查了交付物的哪些属性。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-wright-payment-verdict-intent/"
+        },
+        {
+          "label": "与上版逐行对照",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-wright-payment-verdict-intent-02"
+        }
+      ]
+    },
+    {
+      "category": "可验证推理　/　个人草案",
+      "when": "新增 · 1 月 1 日 · draft-wick-ai-agent-trajectory-proof-00",
+      "title": "把来源、推理和工具操作串成一条可核验记录",
+      "paragraphs": [
+        "ZAGT 首稿提出把外部 HTTPS 数据来源、推理证明和企业工具使用策略编入同一条哈希链。审计人员可以据此追问哪些步骤有对应凭据。记录的内部一致性不能证明所有外部操作都被采集。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-wick-ai-agent-trajectory-proof/"
+        }
+      ]
+    },
+    {
+      "category": "可验证推理　/　个人草案",
+      "when": "新增 · 1 月 1 日 · draft-wick-ai-zk-execution-proof-02",
+      "title": "验证 AI 推理时，调用方能预先指定哪些参数？",
+      "paragraphs": [
+        "02 版相对 01 版增加 IDEMV3PL 和可选的 V3Soundness128Bit 配置。验证方应核对实际采用的参数、证明覆盖的运算和公开输入。这里的 128 位是作者对特定配置的描述，未见独立复核。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-wick-ai-zk-execution-proof/"
+        },
+        {
+          "label": "与上版逐行对照",
+          "url": "https://author-tools.ietf.org/iddiff?url2=draft-wick-ai-zk-execution-proof-02"
+        }
+      ]
+    },
+    {
+      "category": "数字签名　/　个人草案",
+      "when": "新增 · 1 月 1 日 · draft-fabian-majik-signature-00",
+      "title": "同一签署者用了两种算法，能算两票吗？",
+      "paragraphs": [
+        "MJKSIG 首稿提出分离式 CBOR 签名封装。同一签署者可列出多种签名算法，策略另行规定必需签署者和按不同签署者计算的法定人数。迁移到双签名的审批系统要分开验证算法覆盖和人数门槛，身份准入仍取决于签发策略。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-fabian-majik-signature/"
+        }
+      ]
+    },
+    {
+      "category": "标准与实践　/　个人草案",
+      "when": "新增 · 1 月 1 日 · draft-puri-trust-center-json-00",
+      "title": "企业信任中心用统一路径公布 AI 数据使用声明",
+      "paragraphs": [
+        "trust-center.json 首稿提出在固定路径列出隐私政策、分包商、数据驻留、事件通知承诺等资料入口，方便采购方自动收集。能够定位声明与验证实际履约是两项不同的工作。"
+      ],
+      "sources": [
+        {
+          "label": "Datatracker 原文",
+          "url": "https://datatracker.ietf.org/doc/draft-puri-trust-center-json/"
+        }
+      ]
+    },
+    {
+      "category": "具身智能　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 30 日提交（UTC）",
+      "title": "AuthActBench 区分看不清物品和无权移动物品",
+      "paragraphs": [
+        "研究人员让两个外观相同物品的归属、可见证据和委托范围分别变化。在默认措辞且没有候选清单时，所测 API 模型在一组四种条件下全部作对的比例最高为 54%。这一结果衡量首个动作的授权判断，不能代表机器人全程操作能力。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.49213",
+          "url": "https://arxiv.org/abs/2612.49213"
+        }
+      ]
+    },
+    {
+      "category": "智能体部署　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 30 日提交（UTC）",
+      "title": "Volent 为多智能体虚拟机设置统一网络出口",
+      "paragraphs": [
+        "原型使用只读且可校验的根文件系统、默认拒绝的出口和操作日志。作者明确说明，真实任务只用开放权重模型在 CPU 上运行，实验中模型没有尝试访问被测外部主机，尚不能量化出口机制降低数据外泄的幅度。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50533",
+          "url": "https://arxiv.org/abs/2612.50533"
+        }
+      ]
+    },
+    {
+      "category": "模型工程　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "长输入超过上限时，本地推理软件会怎样处理系统指令？",
+      "paragraphs": [
+        "论文比较六种软件的默认行为。部分配置静默截去开头，另一些返回错误。作者在八个聊天模型上的实验显示，所测 Ollama 配置截断后规则违反率从 45% 升至 93%。结果受版本和模板影响，部署方可将超长输入的报错与规则保留纳入回归测试。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50961",
+          "url": "https://arxiv.org/abs/2612.50961"
+        }
+      ]
+    },
+    {
+      "category": "企业隐私　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "文档助手不上传最终选择，内部规则就保密了吗？",
+      "paragraphs": [
+        "实验让服务商返回四个候选版本，用户在本地选择，调用间移除稳定身份标识。去掉选择标签后，对内部规则的推断在排序指标上变差，在分类指标上却接近原有水平。对外包服务做隐私评估时，值得同时检查候选内容、历史上下文和反馈通道。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50064",
+          "url": "https://arxiv.org/abs/2612.50064"
+        }
+      ]
+    },
+    {
+      "category": "内容溯源　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "TETHER 同时报出水印检出率和错误接受率",
+      "paragraphs": [
+        "论文在扩散图像生成中引入潜空间同步。作者在十一类去水印测试中报告平均真阳性率 90.8%，四类伪造测试中平均错误接受率 1.2%。两个数的测试集合不同，不能相减得到总体准确率。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.49905",
+          "url": "https://arxiv.org/abs/2612.49905"
+        }
+      ]
+    },
+    {
+      "category": "差分隐私　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "近似差分隐私 PAC 学习需要多少样本？",
+      "paragraphs": [
+        "作者提出稳定半径这一组合量，用于刻画近似差分隐私 PAC 学习的样本复杂度。它讨论给定假设类下的理论要求，不能直接换算成训练某个大模型所需的语料规模。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.50950",
+          "url": "https://arxiv.org/abs/2612.50950"
+        }
+      ]
+    },
+    {
+      "category": "量子通信　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "多方提取共享密钥，分别考察每个资源够不够？",
+      "paragraphs": [
+        "论文在特定稳定子码和素数局部维度条件下研究多方密钥蒸馏，并给出联合使用资源才能提取共享纠缠态的例子。结论涉及量子资源及其组合，不能直接用于经典群组握手或 MLS 的成员认证。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.51143",
+          "url": "https://arxiv.org/abs/2612.51143"
+        }
+      ]
+    },
+    {
+      "category": "支付通道　/　预印本",
+      "when": "新增 · arXiv 1 月 1 日列出 · 2026 年 12 月 31 日提交（UTC）",
+      "title": "Twin-Track 把在途交易与通道余额的争议时钟分开",
+      "paragraphs": [
+        "作者把在途资金和其他余额分开处理，使路由中的交易和余额争议可以采用不同时间尺度。方案还讨论由受托观察方帮助保护通道。论文描述了构造，尚需实际网络中的费用与响应时延数据。"
+      ],
+      "sources": [
+        {
+          "label": "arXiv:2612.49860",
+          "url": "https://arxiv.org/abs/2612.49860"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "补读 · 2026 年 12 月 31 日公告",
+      "title": "复旦微电披露用智能体框架开发后量子密码硬件加速 IP",
+      "paragraphs": [
+        "投资者关系记录提到 FM-PQC100-HT 和 FPGA 实现。对 AI 辅助密码工程而言，后续最有用的材料是智能体参与的设计环节、人工复核流程、测试向量与资源占用。现有企业披露没有给出足以复核这些问题的实验数据。"
+      ],
+      "sources": [
+        {
+          "label": "复旦微电 · 投资者关系活动记录",
+          "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10002436&gather=1&id=12797081"
+        }
+      ]
+    },
+    {
+      "category": "国内模型",
+      "when": "补读 · 2026 年 12 月 31 日模型仓库更新 · 1 月 1 日媒体报道",
+      "title": "部署 Agnes 3.1 Flash，除了激活参数还要给什么留内存？",
+      "paragraphs": [
+        "模型卡标注语言模型约 420 亿参数，每个 token 激活约 44 亿。另有约 200 亿参数的 n-gram 嵌入表在推理时驻留主机内存。估算部署成本要把主机内存和显存分开，标称百万 token 上下文也需按目标硬件实测。"
+      ],
+      "sources": [
+        {
+          "label": "Agnes AI · 中文模型说明",
+          "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash/blob/main/README_zh.md"
+        },
+        {
+          "label": "模型仓库提交记录",
+          "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash/commits/main"
+        }
+      ]
+    },
+    {
+      "category": "新闻与行业",
+      "when": "补读 · 2026 年 12 月 31 日公告 · 1 月 1 日报道",
+      "title": "开普云披露两份高性能算力一体机采购协议",
+      "paragraphs": [
+        "证券时报旗下 e 公司报道，开普云子公司与一家央企运营商签订两份协议，含税总价合计 4.18 亿元。披露的是采购合同金额，交付验收、可用算力与实际利用率还要看后续记录。"
+      ],
+      "sources": [
+        {
+          "label": "证券时报 · e 公司",
+          "url": "https://egs.stcn.com/news/detail/2379802.html"
+        }
+      ]
+    },
+    {
+      "category": "公众号精选",
+      "when": "补读 · 机器之心 1 月 1 日解读 · 论文 2026 年 12 月 5 日提交、16 日修订",
+      "title": "PhySpark 用约 11 小时仿真数据，让视频模型同时学三维运动",
+      "paragraphs": [
+        "机器之心《让世界模型做「思想实验」，约11小时仿真数据能教会AI多少物理？》介绍英伟达与高校团队的物理对齐后训练。训练时联合预测视频和三维运动，生成时可只运行视频分支。",
+        "报道比较了三个模型在固体力学场景中的表现。提高一组物理测试的得分仍不能保证物体姿态和真实轨迹逐帧吻合。这里的 11 小时指仿真数据时长。"
+      ],
+      "sources": [
+        {
+          "label": "机器之心 · 署名转载",
+          "url": "https://www.wangssgh.com/news/LFISRQMQ0511AQHO?id=LFISRQMQ0511AQHO"
+        },
+        {
+          "label": "PhySpark · 论文修订记录",
+          "url": "https://arxiv.org/abs/2612.08573"
+        }
+      ]
+    }
+  ],
+  "reading": {
+    "title": "HPQC-KE/768：受限广播总线上的混合后量子密钥建立",
+    "guide": "先看附录 B，区分协议版本与互联网草案编号。按第 4.2 至 4.6 节复算三条消息各占多少帧，再对读第 5.2、5.3 节与第 6.2 节，分别标出两端何时派生密钥、验完对方的确认、首次用新密钥发送和擦除旧密钥。",
+    "question": "假如第三条消息已送达，控制单元也已换钥，但网关在两秒内一直没收到能用新密钥验证的业务报文，实验应记录哪些事件，才能区分握手成功与换钥成功？",
+    "sources": [
+      {
+        "label": "Datatracker 原文",
+        "url": "https://datatracker.ietf.org/doc/draft-gecse-hpqc-ke-768/"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "label": "趋势",
+      "text": "把协议写成三条消息，仍需解释它在链路上分成多少帧、对端何时真正启用新密钥。支付实验也有类似区分，交易符合系统规则，依然可能偏离用户的真实意思。两者都需要在结果发生时留下证据。"
+    },
+    {
+      "label": "选题启示",
+      "text": "对比混合握手时，可固定传输环境，分别测量有效载荷、分段及流控开销、双端密钥启用时间差、正常流量恢复时间。把无业务流量与末条丢失分开测试，观察应用层是否依赖对端及时发包。"
+    },
+    {
+      "label": "下一步证据",
+      "text": "优先跟进车载草案的独立评审和总线实测、P-521 混合组的工作组处理及跨实现测试、CELE 在相同执行框架下的重复实验。关注密码管理器能否分别披露传输、共享与恢复路径的迁移状态。"
+    },
+    {
+      "label": "检索覆盖",
+      "text": "覆盖北京时间 1 月 1 日全天及 1 月 2 日零点至 08:56，回查近 72 小时和过去一周，核对创刊以来六期及 12 月 29 至 31 日增补前稿。查中外新闻、行业媒体、公众号索引与署名转载、监管机构、学会、高校和企业发布，查阅 arXiv 安全分类新增、交叉与修订及 AI、语言、机器学习列表，复核 IETF 七日提交和入选修订差异，查 RFC Editor、NIST、英欧与国内标准渠道及模型仓库。IACR ePrint 近期和跨年目录、arXiv 2027 年 1 月安全月表未能直接读取，采用可读的日报和近期列表补查。顶会及部分分类未能逐页核完，微信直链、部分厂商代码和独立复测仍有缺口。未核得可单列的 HQC 正式标准或 MLS 新版本。"
+    }
+  ]
+}
